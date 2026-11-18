@@ -57,6 +57,11 @@
             <groupId>io.quarkus</groupId>
             <artifactId>quarkus-jdbc-postgresql</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.quarkiverse.fluentjdbc</groupId>
+            <artifactId>quarkus-fluentjdbc</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
     <build>
