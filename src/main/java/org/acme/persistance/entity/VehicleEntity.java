@@ -1,10 +1,25 @@
 package org.acme.persistance.entity;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "vehicle")
 public class VehicleEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+
+    @Column(name = "owner_first_name", nullable = false)
     private String ownerFirstName;
+
+    @Column(name = "owner_last_name", nullable = false)
     private String ownerLastName;
+
+    @Column(name = "license_plate", nullable = false)
     private String licensePlate;
+
+    public VehicleEntity() {
+    }
 
     public VehicleEntity(int id, String ownerFirstName, String ownerLastName, String licensePlate) {
         this.id = id;
@@ -47,11 +62,7 @@ public class VehicleEntity {
 
     @Override
     public String toString() {
-        return "Vehicle{" +
-                "id" + id +
-                ", owner_first_name'" + ownerFirstName + '\'' +
-                ", owner_last_name'" + ownerLastName + '\'' +
-                ", license_plate'" + licensePlate + '\'' +
-                '}';
+        return "Vehicle{id=" + id + ", ownerFirstName=" + ownerFirstName + ", ownerLastName=" + ownerLastName + ", " +
+                "licensePlate=" + licensePlate + "}";
     }
 }
