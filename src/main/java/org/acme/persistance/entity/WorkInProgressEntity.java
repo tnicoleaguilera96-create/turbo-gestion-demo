@@ -2,7 +2,7 @@ package org.acme.persistance.entity;
 
 import jakarta.persistence.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
 @Table(name = "work_in_progress")
@@ -21,28 +21,28 @@ public class WorkInProgressEntity {
     @Column(name = "vehicle_problem_id", nullable = false)
     private int vehicleProblemId;
 
-    @Column(name = "acceptance_work_date", nullable = true, updatable = false)
+    @Column(name = "acceptance_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE", updatable = false)
     @Temporal(TemporalType.TIMESTAMP)
-    private LocalDateTime acceptanceWorkDate;
+    private Instant acceptanceWorkDate;
 
-    @Column(name = "start_work_date", nullable = true, updatable = false)
+    @Column(name = "start_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE",  updatable = false)
     @Temporal(TemporalType.TIMESTAMP)
-    private LocalDateTime startWorkDate;
+    private Instant startWorkDate;
 
-    @Column(name = "end_work_date", nullable = true, updatable = false)
+    @Column(name = "end_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE",  updatable = false)
     @Temporal(TemporalType.TIMESTAMP)
-    private LocalDateTime endWorkDate;
+    private Instant endWorkDate;
 
-    @Column(name = "vehicle_collected_date", nullable = true, updatable = false)
+    @Column(name = "vehicle_collected_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE",  updatable = false)
     @Temporal(TemporalType.TIMESTAMP)
-    private LocalDateTime vehicleCollectedDate;
+    private Instant vehicleCollectedDate;
 
     public WorkInProgressEntity() {
     }
 
     public WorkInProgressEntity(int id, int statusId, int vehicleId, int vehicleProblemId,
-                                LocalDateTime acceptanceWorkDate, LocalDateTime startWorkDate, LocalDateTime endWorkDate,
-                                LocalDateTime vehicleCollectedDate) {
+                                Instant acceptanceWorkDate, Instant startWorkDate, Instant endWorkDate,
+                                Instant vehicleCollectedDate) {
         this.id = id;
         this.statusId = statusId;
         this.vehicleId = vehicleId;
@@ -85,35 +85,35 @@ public class WorkInProgressEntity {
         this.vehicleProblemId = vehicleProblemId;
     }
 
-    public LocalDateTime getAcceptanceWorkDate() {
+    public Instant getAcceptanceWorkDate() {
         return acceptanceWorkDate;
     }
 
-    public void setAcceptanceWorkDate(LocalDateTime acceptanceWorkDate) {
+    public void setAcceptanceWorkDate(Instant acceptanceWorkDate) {
         this.acceptanceWorkDate = acceptanceWorkDate;
     }
 
-    public LocalDateTime getStartWorkDate() {
+    public Instant getStartWorkDate() {
         return startWorkDate;
     }
 
-    public void setStartWorkDate(LocalDateTime startWorkDate) {
+    public void setStartWorkDate(Instant startWorkDate) {
         this.startWorkDate = startWorkDate;
     }
 
-    public LocalDateTime getEndWorkDate() {
+    public Instant getEndWorkDate() {
         return endWorkDate;
     }
 
-    public void setEndWorkDate(LocalDateTime endWorkDate) {
+    public void setEndWorkDate(Instant endWorkDate) {
         this.endWorkDate = endWorkDate;
     }
 
-    public LocalDateTime getVehicleCollectedDate() {
+    public Instant getVehicleCollectedDate() {
         return vehicleCollectedDate;
     }
 
-    public void setVehicleCollectedDate(LocalDateTime vehicleCollectedDate) {
+    public void setVehicleCollectedDate(Instant vehicleCollectedDate) {
         this.vehicleCollectedDate = vehicleCollectedDate;
     }
 
