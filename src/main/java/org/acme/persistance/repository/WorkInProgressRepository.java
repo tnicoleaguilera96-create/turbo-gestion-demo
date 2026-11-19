@@ -5,7 +5,7 @@ import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.acme.persistance.entity.WorkInProgressEntity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -21,12 +21,12 @@ public class WorkInProgressRepository implements PanacheRepositoryBase<WorkInPro
         PanacheQuery workInProgressPanacheQuery = find(query, Map.of("vehicleId", vehicleId));
         return workInProgressPanacheQuery.list();
     }
-    public List<WorkInProgressEntity> findByAcceptanceWorkDate(LocalDateTime acceptanceWorkDate) {
+    public List<WorkInProgressEntity> findByAcceptanceWorkDate(Instant acceptanceWorkDate) {
         String query = "SELECT wip FROM WorkInProgress wip WHERE wip.acceptanceWorkDate = :acceptanceWorkDate";
         PanacheQuery workInProgressPanacheQuery = find(query, Map.of("acceptanceWorkDate", acceptanceWorkDate));
         return workInProgressPanacheQuery.list();
     }
-    public List<WorkInProgressEntity> findByStartWorkDate(LocalDateTime startWorkDate) {
+    public List<WorkInProgressEntity> findByStartWorkDate(Instant startWorkDate) {
         String query = "SELECT wip FROM WorkInProgress wip WHERE wip.startWorkDate = :startWorkDate";
         PanacheQuery workInProgressPanacheQuery = find(query, Map.of("startWorkDate", startWorkDate));
         return workInProgressPanacheQuery.list();
