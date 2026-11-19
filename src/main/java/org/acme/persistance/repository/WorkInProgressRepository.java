@@ -3,6 +3,7 @@ package org.acme.persistance.repository;
 import io.quarkus.hibernate.orm.panache.PanacheQuery;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
+import org.acme.persistance.entity.TypeOfWorkInProgressStatusEntity;
 import org.acme.persistance.entity.WorkInProgressEntity;
 
 import java.time.Instant;
@@ -11,6 +12,11 @@ import java.util.Map;
 
 @ApplicationScoped
 public class WorkInProgressRepository implements PanacheRepositoryBase<WorkInProgressEntity, Long> {
+    public List<WorkInProgressEntity> findById(int id) {
+        String query = "SELECT wip FROM WorkInProgress wip WHERE wip.id = :id";
+        PanacheQuery workInProgressPanacheQuery = find(query, Map.of("id", id));
+        return workInProgressPanacheQuery.list();
+    }
     public List<WorkInProgressEntity> findByStatusId(int statusId) {
         String query = "SELECT wip FROM WorkInProgress wip WHERE wip.statusId = :statusId";
         PanacheQuery workInProgressPanacheQuery = find(query, Map.of("statusId", statusId));
