@@ -2,63 +2,110 @@ package org.acme.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
+import jakarta.ws.rs.NotFoundException;
 import org.acme.persistance.entity.VehicleEntity;
 import org.acme.persistance.repository.VehicleRepository;
+
+import java.util.List;
+import java.util.regex.Pattern;
 
 
 @ApplicationScoped
 public class VehicleService {
+    private static final Pattern LICENSE_PLATE_PATTERN = Pattern.compile("^[A-Z]{2}[0-9]{3}[A-Z]{2}$");
+
     private final VehicleRepository vehicleRepository;
+
+    public VehicleService() {
+        this.vehicleRepository = new VehicleRepository();
+    }
 
     public VehicleService(VehicleRepository vehicleRepository) {
         this.vehicleRepository = vehicleRepository;
     }
 
-    private void validateLicensePlateFormat(String licensePlate) {
-        if (licensePlate == null || !licensePlate.matches("^[A-Z0-9]{5,7}$")) {
-            throw new IllegalArgumentException("License plate format not valid.");
+    @Transactional
+    public VehicleEntity create(String ownerFirstName, String ownerLastName, String licensePlate) {
+        String normalizedPlate = normalizeAndValidatePlate(licensePlate);
+        ensureUniquePlate(normalizedPlate, null);
+
+        VehicleEntity entity = new VehicleEntity();
+        entity.setOwnerFirstName(requireNonBlank(ownerFirstName, "Owner first name is required"));
+        entity.setOwnerLastName(requireNonBlank(ownerLastName, "Owner last name is required"));
+        entity.setLicensePlate(normalizedPlate);
+
+        vehicleRepository.persist(entity);
+        return entity;
+    }
+
+    public VehicleEntity getById(int id) {
+        VehicleEntity entity = vehicleRepository.find("id", id).firstResult();
+        if (entity == null) {
+            throw new NotFoundException("Vehicle not found with id: " + id);
         }
+        return entity;
+    }
+
+    public List<VehicleEntity> getAll() {
+        return vehicleRepository.listAll();
     }
 
     @Transactional
-    public VehicleEntity createVehicle(VehicleEntity vehicle) {
-        validateLicensePlateFormat(vehicle.getLicensePlate());
+    public VehicleEntity update(int id, String ownerFirstName, String ownerLastName, String licensePlate) {
+        VehicleEntity entity = getById(id);
+        String normalizedPlate = normalizeAndValidatePlate(licensePlate);
+        ensureUniquePlate(normalizedPlate, id);
 
-        boolean exists = !vehicleRepository.findByLicensePlate(vehicle.getLicensePlate()).isEmpty();
-        if (exists) {
-            throw new IllegalArgumentException("Vehicle with license plate " + vehicle.getLicensePlate() + " already exists");
-        }
+        entity.setOwnerFirstName(requireNonBlank(ownerFirstName, "Owner first name is required"));
+        entity.setOwnerLastName(requireNonBlank(ownerLastName, "Owner last name is required"));
+        entity.setLicensePlate(normalizedPlate);
 
-        vehicleRepository.persist(vehicle);
-        return vehicle;
+        return entity;
     }
 
     @Transactional
-    public VehicleEntity updateVehicle(Long id, VehicleEntity updatedVehicle) {
-        VehicleEntity existing = vehicleRepository.findById(id);
-        if (existing == null) {
-            throw new IllegalArgumentException("Vehicle with ID " + id + " not found");
-        }
+    public void delete(int id) {
+        VehicleEntity entity = getById(id);
+        vehicleRepository.delete(entity);
+    }
 
-        // Validazione targa se essa cambia
-        if (!existing.getLicensePlate().equals(updatedVehicle.getLicensePlate())) {
-            validateLicensePlateFormat(updatedVehicle.getLicensePlate());
-            boolean exists = !vehicleRepository.findByLicensePlate(updatedVehicle.getLicensePlate()).isEmpty();
-            if (exists) {
-                throw new IllegalArgumentException("La targa è già in uso su un altro veicolo.");
+    public List<VehicleEntity> findByLicensePlate(String licensePlate) {
+        String normalizedPlate = licensePlate == null ? "" : licensePlate.trim().toUpperCase();
+        return vehicleRepository.findByLicensePlate(normalizedPlate);
+    }
+
+    public List<VehicleEntity> findByOwnerLastName(String ownerLastName) {
+        return vehicleRepository.findByOwnerLastName(ownerLastName);
+    }
+
+    public List<VehicleEntity> findByOwnerFirstName(String ownerFirstName) {
+        return vehicleRepository.findByOwnerFirstName(ownerFirstName);
+    }
+
+    private String normalizeAndValidatePlate(String licensePlate) {
+        if (licensePlate == null || licensePlate.isBlank()) {
+            throw new IllegalArgumentException("License plate is required");
+        }
+        String normalized = licensePlate.trim().toUpperCase();
+        if (!LICENSE_PLATE_PATTERN.matcher(normalized).matches()) {
+            throw new IllegalArgumentException("Invalid license plate format: " + licensePlate);
+        }
+        return normalized;
+    }
+
+    private void ensureUniquePlate(String normalizedPlate, Integer currentId) {
+        List<VehicleEntity> existing = vehicleRepository.findByLicensePlate(normalizedPlate);
+        for (VehicleEntity v : existing) {
+            if (currentId == null || v.getId() != currentId) {
+                throw new IllegalArgumentException("License plate already exists: " + normalizedPlate);
             }
-            existing.setLicensePlate(updatedVehicle.getLicensePlate());
         }
-
-        existing.setOwnerFirstName(updatedVehicle.getOwnerFirstName());
-        existing.setOwnerLastName(updatedVehicle.getOwnerLastName());
-        // Aggiorna eventuali altri campi...
-
-        return existing;
     }
 
-    @Transactional
-    public void deleteVehicle(Long id) {
-        vehicleRepository.deleteById(id);
+    private String requireNonBlank(String value, String message) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(message);
+        }
+        return value.trim();
     }
 }
