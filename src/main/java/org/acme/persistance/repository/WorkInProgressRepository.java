@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 
 @ApplicationScoped
-public class WorkInProgressRepository implements PanacheRepositoryBase<WorkInProgressEntity, Long> {
+public class WorkInProgressRepository implements PanacheRepositoryBase<WorkInProgressEntity, Integer> {
     public List<WorkInProgressEntity> findById(int id) {
         String query = "SELECT wip FROM WorkInProgress wip WHERE wip.id = :id";
         PanacheQuery workInProgressPanacheQuery = find(query, Map.of("id", id));

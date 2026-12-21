@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 @ApplicationScoped
-public class VehicleRepository implements PanacheRepositoryBase<VehicleEntity, Long> {
+public class VehicleRepository implements PanacheRepositoryBase<VehicleEntity, Integer> {
     public List<VehicleEntity> findById(int id) {
         String query = "SELECT v FROM Vehicle v WHERE v.id = :id";
         PanacheQuery vehiclePanacheQuery = find(query, Map.of("id", id));

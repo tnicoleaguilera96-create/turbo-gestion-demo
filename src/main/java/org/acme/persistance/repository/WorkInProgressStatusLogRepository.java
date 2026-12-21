@@ -8,7 +8,7 @@ import org.acme.persistance.entity.WorkInProgressStatusLogEntity;
 import java.util.List;
 import java.util.Map;
 
-public class WorkInProgressStatusLogRepository implements PanacheRepositoryBase<WorkInProgressStatusLogEntity, Long> {
+public class WorkInProgressStatusLogRepository implements PanacheRepositoryBase<WorkInProgressStatusLogEntity, Integer> {
     public List<WorkInProgressStatusLogEntity> findById(int id) {
         String query = "SELECT wipsl FROM WorkInProgressStatusLog wipsl WHERE wipsl.id = :id";
         PanacheQuery workInProgressStatusLogPanacheQuery = find(query, Map.of("id", id));

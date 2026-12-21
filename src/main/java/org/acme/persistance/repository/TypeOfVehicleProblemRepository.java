@@ -7,7 +7,7 @@ import org.acme.persistance.entity.TypeOfVehicleProblemEntity;
 import java.util.List;
 import java.util.Map;
 
-public class TypeOfVehicleProblemRepository implements PanacheRepositoryBase<TypeOfVehicleProblemEntity, Long> {
+public class TypeOfVehicleProblemRepository implements PanacheRepositoryBase<TypeOfVehicleProblemEntity, Integer> {
     public List<TypeOfVehicleProblemEntity> findById(int id) {
         String query = "SELECT tovp FROM TypeOfVehicleProblem tovp WHERE tovp.id = :id";
         PanacheQuery typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("id", id));
