@@ -1,4 +1,4 @@
-package org.acme.service;
+package org.acme.service.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -84,7 +84,6 @@ public class WorkInProgressService {
             throw new IllegalArgumentException("Work in progress is already in status id: " + targetStatusId);
         }
 
-        String currentStatusName = statusService.getById(currentStatusId).getName();
         String targetStatusName = targetStatus.getName().trim();
         Instant now = Instant.now();
 
@@ -111,12 +110,6 @@ public class WorkInProgressService {
                 wip.setVehicleCollectedDate(now);
             }
         }
-
-        /*if (STATUS_ARRIVED.equalsIgnoreCase(currentStatusName)
-                && STATUS_ACCEPTED.equalsIgnoreCase(targetStatusName)
-                && wip.getAcceptanceWorkDate() == null) {
-            wip.setAcceptanceWorkDate(now);
-        }*/
 
         wip.setStatusId(targetStatusId);
         statusLogService.recordStatusChange(workInProgressId, currentStatusId, targetStatusId, now);

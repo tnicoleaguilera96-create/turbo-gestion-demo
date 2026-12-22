@@ -1,4 +1,4 @@
-package org.acme.service;
+package org.acme.service.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -38,6 +38,7 @@ public class VehicleService {
         return entity;
     }
 
+    @Transactional
     public VehicleEntity getById(int id) {
         VehicleEntity entity = vehicleRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -46,6 +47,7 @@ public class VehicleService {
         return entity;
     }
 
+    @Transactional
     public List<VehicleEntity> getAll() {
         return vehicleRepository.listAll();
     }
@@ -69,15 +71,18 @@ public class VehicleService {
         vehicleRepository.delete(entity);
     }
 
+    @Transactional
     public List<VehicleEntity> findByLicensePlate(String licensePlate) {
         String normalizedPlate = licensePlate == null ? "" : licensePlate.trim().toUpperCase();
         return vehicleRepository.findByLicensePlate(normalizedPlate);
     }
 
+    @Transactional
     public List<VehicleEntity> findByOwnerLastName(String ownerLastName) {
         return vehicleRepository.findByOwnerLastName(ownerLastName);
     }
 
+    @Transactional
     public List<VehicleEntity> findByOwnerFirstName(String ownerFirstName) {
         return vehicleRepository.findByOwnerFirstName(ownerFirstName);
     }

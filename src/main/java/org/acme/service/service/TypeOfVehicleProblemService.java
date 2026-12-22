@@ -1,4 +1,4 @@
-package org.acme.service;
+package org.acme.service.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -29,6 +29,7 @@ public class TypeOfVehicleProblemService {
         return entity;
     }
 
+    @Transactional
     public TypeOfVehicleProblemEntity getById(int id) {
         TypeOfVehicleProblemEntity entity = problemRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -37,10 +38,12 @@ public class TypeOfVehicleProblemService {
         return entity;
     }
 
+    @Transactional
     public List<TypeOfVehicleProblemEntity> getAll() {
         return problemRepository.listAll();
     }
 
+    @Transactional
     public List<TypeOfVehicleProblemEntity> findByName(String name) {
         return problemRepository.findByName(name);
     }

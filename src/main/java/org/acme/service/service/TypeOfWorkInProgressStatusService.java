@@ -1,4 +1,4 @@
-package org.acme.service;
+package org.acme.service.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -35,6 +35,7 @@ public class TypeOfWorkInProgressStatusService {
         return entity;
     }
 
+    @Transactional
     public TypeOfWorkInProgressStatusEntity getById(int id) {
         TypeOfWorkInProgressStatusEntity entity = statusRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -43,10 +44,12 @@ public class TypeOfWorkInProgressStatusService {
         return entity;
     }
 
+    @Transactional
     public List<TypeOfWorkInProgressStatusEntity> getAll() {
         return statusRepository.listAll();
     }
 
+    @Transactional
     public TypeOfWorkInProgressStatusEntity findRequiredByName(String name) {
         List<TypeOfWorkInProgressStatusEntity> results = statusRepository.findByName(name);
         if (results.isEmpty()) {
@@ -68,14 +71,15 @@ public class TypeOfWorkInProgressStatusService {
         statusRepository.delete(entity);
     }
 
+    @Transactional
+    public List<TypeOfWorkInProgressStatusEntity> findByName(String name) {
+        return statusRepository.findByName(name);
+    }
+
     private String requireNonBlank(String value, String message) {
         if (value == null || value.isBlank()) {
             throw new IllegalArgumentException(message);
         }
         return value.trim();
-    }
-
-    public List<TypeOfWorkInProgressStatusEntity> findByName(String name) {
-        return statusRepository.findByName(name);
     }
 }

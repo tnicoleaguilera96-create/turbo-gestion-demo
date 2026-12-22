@@ -1,4 +1,4 @@
-package org.acme.service;
+package org.acme.service.service;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
@@ -38,6 +38,7 @@ public class WorkInProgressStatusLogService {
         return log;
     }
 
+    @Transactional
     public WorkInProgressStatusLogEntity getById(int id) {
         WorkInProgressStatusLogEntity log = logRepository.find("id", id).firstResult();
         if (log == null) {
@@ -46,14 +47,17 @@ public class WorkInProgressStatusLogService {
         return log;
     }
 
+    @Transactional
     public List<WorkInProgressStatusLogEntity> getAll() {
         return logRepository.listAll();
     }
 
+    @Transactional
     public List<WorkInProgressStatusLogEntity> findByWorkInProgressId(int workInProgressId) {
         return logRepository.findByWorkInProgressId(workInProgressId);
     }
 
+    @Transactional
     public List<WorkInProgressStatusLogEntity> findByFromWorkInProgressStatusId(int fromStatusId) {
         return logRepository.findByFromWorkInProgressId(fromStatusId);
     }
