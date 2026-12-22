@@ -74,4 +74,8 @@ public class TypeOfWorkInProgressStatusService {
         }
         return value.trim();
     }
+
+    public List<TypeOfWorkInProgressStatusEntity> findByName(String name) {
+        return statusRepository.findByName(name);
+    }
 }
