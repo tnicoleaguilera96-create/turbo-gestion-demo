@@ -11,13 +11,13 @@ import java.util.Map;
 @ApplicationScoped
 public class TypeOfWorkInProgressStatusRepository implements PanacheRepositoryBase<TypeOfWorkInProgressStatusEntity, Integer> {
     public List<TypeOfWorkInProgressStatusEntity> findById(int id) {
-        String query = "SELECT towips FROM TypeOfWorkInProgressStatus towips WHERE towips.id = :id";
-        PanacheQuery typeOfWorkInProgressStatusPanacheQuery = find(query, Map.of("id", id));
+        String query = "SELECT towips FROM TypeOfWorkInProgressStatusEntity towips WHERE towips.id = :id";
+        PanacheQuery<TypeOfWorkInProgressStatusEntity> typeOfWorkInProgressStatusPanacheQuery = find(query, Map.of("id", id));
         return typeOfWorkInProgressStatusPanacheQuery.list();
     }
     public List<TypeOfWorkInProgressStatusEntity> findByName(String name) {
-        String query = "SELECT towips FROM TypeOfWorkInProgressStatus towips WHERE towips.name = :name";
-        PanacheQuery typeOfWorkInProgressStatusPanacheQuery = find(query, Map.of("name", name));
+        String query = "SELECT towips FROM TypeOfWorkInProgressStatusEntity towips WHERE towips.name = :name";
+        PanacheQuery<TypeOfWorkInProgressStatusEntity> typeOfWorkInProgressStatusPanacheQuery = find(query, Map.of("name", name));
         return typeOfWorkInProgressStatusPanacheQuery.list();
     }
 }

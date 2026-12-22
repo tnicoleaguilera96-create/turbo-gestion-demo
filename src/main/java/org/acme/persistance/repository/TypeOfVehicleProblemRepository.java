@@ -11,13 +11,20 @@ import java.util.Map;
 @ApplicationScoped
 public class TypeOfVehicleProblemRepository implements PanacheRepositoryBase<TypeOfVehicleProblemEntity, Integer> {
     public List<TypeOfVehicleProblemEntity> findById(int id) {
-        String query = "SELECT tovp FROM TypeOfVehicleProblem tovp WHERE tovp.id = :id";
-        PanacheQuery typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("id", id));
+        String query = "SELECT tovp FROM TypeOfVehicleProblemEntity tovp WHERE tovp.id = :id";
+        PanacheQuery<TypeOfVehicleProblemEntity> typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("id", id));
         return typeOfVehicleProblemEntityPanacheQuery.list();
     }
+
+    public TypeOfVehicleProblemEntity findSingleById(int id) {
+        String query = "SELECT tovp FROM TypeOfVehicleProblemEntity tovp WHERE tovp.id = :id";
+        PanacheQuery<TypeOfVehicleProblemEntity> typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("id", id));
+        return typeOfVehicleProblemEntityPanacheQuery.firstResult();
+    }
+
     public List<TypeOfVehicleProblemEntity> findByName(String name) {
-        String query = "SELECT tovp FROM TypeOfVehicleProblem tovp WHERE tovp.name = :name";
-        PanacheQuery typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("name", name));
+        String query = "SELECT tovp FROM TypeOfVehicleProblemEntity tovp WHERE tovp.name = :name";
+        PanacheQuery<TypeOfVehicleProblemEntity> typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("name", name));
         return typeOfVehicleProblemEntityPanacheQuery.list();
     }
 }

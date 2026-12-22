@@ -12,25 +12,25 @@ import java.util.Map;
 @ApplicationScoped
 public class VehicleRepository implements PanacheRepositoryBase<VehicleEntity, Integer> {
     public List<VehicleEntity> findById(int id) {
-        String query = "SELECT v FROM Vehicle v WHERE v.id = :id";
-        PanacheQuery vehiclePanacheQuery = find(query, Map.of("id", id));
+        String query = "SELECT v FROM VehicleEntity v WHERE v.id = :id";
+        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("id", id));
         return vehiclePanacheQuery.list();
     }
     public List<VehicleEntity> findByOwnerFirstName(String ownerFirstName) {
-        String query = "SELECT v FROM Vehicle v WHERE v.ownerFirstName = :ownerFirstName";
-        PanacheQuery vehiclePanacheQuery = find(query, Map.of("ownerFirstName", ownerFirstName));
+        String query = "SELECT v FROM VehicleEntity v WHERE v.ownerFirstName = :ownerFirstName";
+        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("ownerFirstName", ownerFirstName));
         return vehiclePanacheQuery.list();
     }
 
     public List<VehicleEntity> findByOwnerLastName(String ownerLastName) {
-        String query = "SELECT v FROM Vehicle v WHERE v.ownerLastName = :ownerLastName";
-        PanacheQuery vehiclePanacheQuery = find(query, Map.of("ownerLastName", ownerLastName));
+        String query = "SELECT v FROM VehicleEntity v WHERE v.ownerLastName = :ownerLastName";
+        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("ownerLastName", ownerLastName));
         return vehiclePanacheQuery.list();
     }
 
     public List<VehicleEntity> findByLicensePlate(String licensePlate) {
-        String query = "SELECT v FROM Vehicle v WHERE v.licensePlate = :licensePlate";
-        PanacheQuery vehiclePanacheQuery = find(query, Map.of("licensePlate", licensePlate));
+        String query = "SELECT v FROM VehicleEntity v WHERE v.licensePlate = :licensePlate";
+        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("licensePlate", licensePlate));
         return vehiclePanacheQuery.list();
     }
 }
