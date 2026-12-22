@@ -21,19 +21,19 @@ public class WorkInProgressEntity {
     @Column(name = "vehicle_problem_id", nullable = false)
     private int vehicleProblemId;
 
-    @Column(name = "acceptance_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE", updatable = false)
+    @Column(name = "acceptance_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE")
     @Temporal(TemporalType.TIMESTAMP)
     private Instant acceptanceWorkDate;
 
-    @Column(name = "start_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE",  updatable = false)
+    @Column(name = "start_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE")
     @Temporal(TemporalType.TIMESTAMP)
     private Instant startWorkDate;
 
-    @Column(name = "end_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE",  updatable = false)
+    @Column(name = "end_work_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE")
     @Temporal(TemporalType.TIMESTAMP)
     private Instant endWorkDate;
 
-    @Column(name = "vehicle_collected_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE",  updatable = false)
+    @Column(name = "vehicle_collected_date", nullable = true, columnDefinition = "TIMESTAMP WITH TIME ZONE")
     @Temporal(TemporalType.TIMESTAMP)
     private Instant vehicleCollectedDate;
 

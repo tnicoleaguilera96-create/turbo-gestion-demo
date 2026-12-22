@@ -20,7 +20,7 @@ public class WorkInProgressStatusLogEntity {
     @Column(name = "to_work_in_progress_status_id", nullable = false)
     private int toWorkInProgressStatusId;
 
-    @Column(name = "status_change_date", nullable = false, columnDefinition = "TIMESTAMP WITH TIME ZONE", updatable = false)
+    @Column(name = "status_change_date", nullable = false, columnDefinition = "TIMESTAMP WITH TIME ZONE")
     @Temporal(TemporalType.TIMESTAMP)
     private Instant statusChangeDate;
 
