@@ -9,11 +9,11 @@ import jakarta.enterprise.context.control.ActivateRequestContext;
 import java.time.Instant;
 import java.util.Scanner;
 import org.acme.persistance.repository.WorkInProgressRepository;
-import org.acme.service.TypeOfVehicleProblemService;
-import org.acme.service.TypeOfWorkInProgressStatusService;
-import org.acme.service.VehicleService;
-import org.acme.service.WorkInProgressService;
-import org.acme.service.WorkInProgressStatusLogService;
+import org.acme.service.service.TypeOfVehicleProblemService;
+import org.acme.service.service.TypeOfWorkInProgressStatusService;
+import org.acme.service.service.VehicleService;
+import org.acme.service.service.WorkInProgressService;
+import org.acme.service.service.WorkInProgressStatusLogService;
 
 @QuarkusMain
 @ApplicationScoped
