@@ -11,8 +11,11 @@ import java.util.List;
 
 @ApplicationScoped
 public class WorkInProgressService {
-    private static final String STATUS_ARRIVED = "Arrivato";
-    private static final String STATUS_ACCEPTED = "Accettato";
+    private static final String STATUS_ARRIVED = "Arrived";
+    private static final String STATUS_ACCEPTED = "Accepted";
+    private static final String STATUS_IN_PROGRESS = "In Progress";
+    private static final String STATUS_READY = "Ready";
+    private static final String STATUS_COLLECTED = "Collected";
 
     private final WorkInProgressRepository workInProgressRepository;
     private final VehicleService vehicleService;
@@ -57,6 +60,7 @@ public class WorkInProgressService {
         return entity;
     }
 
+    @Transactional
     public WorkInProgressEntity getById(int id) {
         WorkInProgressEntity entity = workInProgressRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -65,6 +69,7 @@ public class WorkInProgressService {
         return entity;
     }
 
+    @Transactional
     public List<WorkInProgressEntity> getAll() {
         return workInProgressRepository.listAll();
     }
@@ -80,14 +85,38 @@ public class WorkInProgressService {
         }
 
         String currentStatusName = statusService.getById(currentStatusId).getName();
-        String targetStatusName = targetStatus.getName();
-
+        String targetStatusName = targetStatus.getName().trim();
         Instant now = Instant.now();
-        if (STATUS_ARRIVED.equalsIgnoreCase(currentStatusName)
+
+        if (STATUS_ACCEPTED.equalsIgnoreCase(targetStatusName)) {
+            if (wip.getAcceptanceWorkDate() == null) {
+                wip.setAcceptanceWorkDate(now);
+            }
+            if(wip.getStartWorkDate() == null) {
+                wip.setStartWorkDate(now);
+            }
+        } else if (STATUS_IN_PROGRESS.equalsIgnoreCase(targetStatusName)) {
+            if(wip.getStartWorkDate() == null) {
+                wip.setStartWorkDate(now);
+            }
+        } else if (STATUS_READY.equalsIgnoreCase(targetStatusName)) {
+            if (wip.getEndWorkDate() == null) {
+                wip.setEndWorkDate(now);
+            }
+        } else if (STATUS_COLLECTED.equalsIgnoreCase(targetStatusName)) {
+            if (wip.getEndWorkDate() == null) {
+                wip.setEndWorkDate(now);
+            }
+            if (wip.getVehicleCollectedDate() == null) {
+                wip.setVehicleCollectedDate(now);
+            }
+        }
+
+        /*if (STATUS_ARRIVED.equalsIgnoreCase(currentStatusName)
                 && STATUS_ACCEPTED.equalsIgnoreCase(targetStatusName)
                 && wip.getAcceptanceWorkDate() == null) {
             wip.setAcceptanceWorkDate(now);
-        }
+        }*/
 
         wip.setStatusId(targetStatusId);
         statusLogService.recordStatusChange(workInProgressId, currentStatusId, targetStatusId, now);
@@ -101,10 +130,12 @@ public class WorkInProgressService {
         workInProgressRepository.delete(entity);
     }
 
+    @Transactional
     public List<WorkInProgressEntity> findByStatusId(int statusId) {
         return workInProgressRepository.findByStatusId(statusId);
     }
 
+    @Transactional
     public List<WorkInProgressEntity> findByVehicleId(int vehicleId) {
         return workInProgressRepository.findByVehicleId(vehicleId);
     }
