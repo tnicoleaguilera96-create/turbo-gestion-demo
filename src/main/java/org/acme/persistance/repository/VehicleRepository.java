@@ -17,14 +17,16 @@ public class VehicleRepository implements PanacheRepositoryBase<VehicleEntity, I
         return vehiclePanacheQuery.list();
     }
     public List<VehicleEntity> findByOwnerFirstName(String ownerFirstName) {
-        String query = "SELECT v FROM VehicleEntity v WHERE v.ownerFirstName = :ownerFirstName";
-        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("ownerFirstName", ownerFirstName));
+        String normalizedFirstName = ownerFirstName == null ? "" : ownerFirstName.trim().toLowerCase();
+        String query = "SELECT v FROM VehicleEntity v WHERE LOWER(v.ownerFirstName) = :ownerFirstName";
+        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("ownerFirstName", normalizedFirstName));
         return vehiclePanacheQuery.list();
     }
 
     public List<VehicleEntity> findByOwnerLastName(String ownerLastName) {
-        String query = "SELECT v FROM VehicleEntity v WHERE v.ownerLastName = :ownerLastName";
-        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("ownerLastName", ownerLastName));
+        String normalizedLastName = ownerLastName == null ? "" : ownerLastName.trim().toLowerCase();
+        String query = "SELECT v FROM VehicleEntity v WHERE LOWER(v.ownerLastName) = :ownerLastName";
+        PanacheQuery<VehicleEntity> vehiclePanacheQuery = find(query, Map.of("ownerLastName", normalizedLastName));
         return vehiclePanacheQuery.list();
     }
 

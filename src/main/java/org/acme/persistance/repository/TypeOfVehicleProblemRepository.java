@@ -23,8 +23,9 @@ public class TypeOfVehicleProblemRepository implements PanacheRepositoryBase<Typ
     }
 
     public List<TypeOfVehicleProblemEntity> findByName(String name) {
-        String query = "SELECT tovp FROM TypeOfVehicleProblemEntity tovp WHERE tovp.name = :name";
-        PanacheQuery<TypeOfVehicleProblemEntity> typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("name", name));
+        String normalizedName = name == null ? "" : name.trim().toLowerCase();
+        String query = "SELECT tovp FROM TypeOfVehicleProblemEntity tovp WHERE LOWER(tovp.name) = :name";
+        PanacheQuery<TypeOfVehicleProblemEntity> typeOfVehicleProblemEntityPanacheQuery = find(query, Map.of("name", normalizedName));
         return typeOfVehicleProblemEntityPanacheQuery.list();
     }
 }

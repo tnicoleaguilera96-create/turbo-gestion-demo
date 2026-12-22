@@ -16,8 +16,9 @@ public class TypeOfWorkInProgressStatusRepository implements PanacheRepositoryBa
         return typeOfWorkInProgressStatusPanacheQuery.list();
     }
     public List<TypeOfWorkInProgressStatusEntity> findByName(String name) {
-        String query = "SELECT towips FROM TypeOfWorkInProgressStatusEntity towips WHERE towips.name = :name";
-        PanacheQuery<TypeOfWorkInProgressStatusEntity> typeOfWorkInProgressStatusPanacheQuery = find(query, Map.of("name", name));
+        String normalizedName = name == null ? "" : name.trim().toLowerCase();
+        String query = "SELECT towips FROM TypeOfWorkInProgressStatusEntity towips WHERE LOWER(towips.name) = :name";
+        PanacheQuery<TypeOfWorkInProgressStatusEntity> typeOfWorkInProgressStatusPanacheQuery = find(query, Map.of("name", normalizedName));
         return typeOfWorkInProgressStatusPanacheQuery.list();
     }
 }
