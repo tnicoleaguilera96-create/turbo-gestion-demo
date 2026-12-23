@@ -24,6 +24,7 @@ public class WorkInProgressStatusLogResource {
     }
 
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressStatusLogDto> getAll() {
         return statusLogService.getAllDto();
@@ -31,6 +32,7 @@ public class WorkInProgressStatusLogResource {
 
     @GET
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public WorkInProgressStatusLogDto getById(@PathParam("id") int id) {
         return statusLogService.getByIdDto(id);
@@ -38,6 +40,7 @@ public class WorkInProgressStatusLogResource {
 
     @GET
     @Path("/search/work-in-progress/{workInProgressId}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressStatusLogDto> findByWorkInProgressId(@PathParam("workInProgressId") int workInProgressId) {
         return statusLogService.findByWorkInProgressIdDto(workInProgressId);
@@ -45,6 +48,7 @@ public class WorkInProgressStatusLogResource {
 
     @GET
     @Path("/search/from-status/{fromStatusId}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressStatusLogDto> findByFromWorkInProgressStatusId(@PathParam("fromStatusId") int fromStatusId) {
         return statusLogService.findByFromWorkInProgressStatusIdDto(fromStatusId);

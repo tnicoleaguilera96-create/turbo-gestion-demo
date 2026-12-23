@@ -25,6 +25,7 @@ public class TypeOfVehicleProblemResource {
     }
 
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<TypeOfVehicleProblemDto> getAll() {
         return problemService.getAllDto();
@@ -32,6 +33,7 @@ public class TypeOfVehicleProblemResource {
 
     @GET
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public TypeOfVehicleProblemDto getById(@PathParam("id") int id) {
         return problemService.getByIdDto(id);
@@ -39,6 +41,7 @@ public class TypeOfVehicleProblemResource {
 
     @GET
     @Path("/search/name")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<TypeOfVehicleProblemDto> findByName(@QueryParam("value") String name) {
         return problemService.findByNameDto(name);

@@ -25,6 +25,7 @@ public class VehicleResource {
     }
 
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<VehicleDto> getAll() {
         return vehicleService.getAllDto();
@@ -32,6 +33,7 @@ public class VehicleResource {
 
     @GET
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public VehicleDto getById(@PathParam("id") int id) {
         return vehicleService.getByIdDto(id);
@@ -39,6 +41,7 @@ public class VehicleResource {
 
     @GET
     @Path("/search/license-plate")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<VehicleDto> findByLicensePlate(@QueryParam("value") String licensePlate) {
         return vehicleService.findByLicensePlateDto(licensePlate);
@@ -46,6 +49,7 @@ public class VehicleResource {
 
     @GET
     @Path("/search/first-name")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<VehicleDto> findByOwnerFirstName(@QueryParam("value") String ownerFirstName) {
         return vehicleService.findByOwnerFirstNameDto(ownerFirstName);
@@ -53,6 +57,7 @@ public class VehicleResource {
 
     @GET
     @Path("/search/last-name")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<VehicleDto> findByOwnerLastName(@QueryParam("value") String ownerLastName) {
         return vehicleService.findByOwnerLastNameDto(ownerLastName);

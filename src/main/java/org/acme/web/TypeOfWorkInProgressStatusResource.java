@@ -24,6 +24,7 @@ public class TypeOfWorkInProgressStatusResource {
     }
 
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<TypeOfWorkInProgressStatusDto> getAll() {
         return statusService.getAllDto();
@@ -31,6 +32,7 @@ public class TypeOfWorkInProgressStatusResource {
 
     @GET
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public TypeOfWorkInProgressStatusDto getById(@PathParam("id") int id) {
         return statusService.getByIdDto(id);
@@ -38,6 +40,7 @@ public class TypeOfWorkInProgressStatusResource {
 
     @GET
     @Path("/search/name")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<TypeOfWorkInProgressStatusDto> findByName(@QueryParam("value") String name) {
         return statusService.findByNameDto(name);

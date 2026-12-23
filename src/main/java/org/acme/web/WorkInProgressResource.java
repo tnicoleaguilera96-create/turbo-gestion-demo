@@ -41,6 +41,7 @@ public class WorkInProgressResource {
     }
 
     @GET
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressDto> getAll() {
         return workInProgressService.getAllDto();
@@ -48,6 +49,7 @@ public class WorkInProgressResource {
 
     @GET
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public WorkInProgressDto getById(@PathParam("id") int id) {
         return workInProgressService.getByIdDto(id);
@@ -55,6 +57,7 @@ public class WorkInProgressResource {
 
     @GET
     @Path("/search/status/{statusId}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressDto> findByStatusId(@PathParam("statusId") int statusId) {
         return workInProgressService.findByStatusIdDto(statusId);
@@ -62,6 +65,7 @@ public class WorkInProgressResource {
 
     @GET
     @Path("/search/vehicle/{vehicleId}")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressDto> findByVehicleId(@PathParam("vehicleId") int vehicleId) {
         return workInProgressService.findByVehicleIdDto(vehicleId);
@@ -69,6 +73,7 @@ public class WorkInProgressResource {
 
     @GET
     @Path("/search/acceptance-date")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressDto> findByAcceptanceWorkDate(@QueryParam("value") String value) {
         Instant date = Instant.parse(value.trim());
@@ -80,6 +85,7 @@ public class WorkInProgressResource {
 
     @GET
     @Path("/search/start-date")
+    @Produces(MediaType.APPLICATION_JSON)
     @Transactional
     public List<WorkInProgressDto> findByStartWorkDate(@QueryParam("value") String value) {
         Instant date = Instant.parse(value.trim());
