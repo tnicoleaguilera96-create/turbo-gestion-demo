@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
 import org.acme.persistance.entity.TypeOfVehicleProblemEntity;
 import org.acme.persistance.repository.TypeOfVehicleProblemRepository;
+import org.acme.service.dto.TypeOfVehicleProblemDto;
 
 import java.util.List;
 
@@ -30,6 +31,14 @@ public class TypeOfVehicleProblemService {
     }
 
     @Transactional
+    public TypeOfVehicleProblemDto createDto(TypeOfVehicleProblemDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Problem type data is required");
+        }
+        return TypeOfVehicleProblemDto.fromEntity(create(dto.name(), dto.description()));
+    }
+
+    @Transactional
     public TypeOfVehicleProblemEntity getById(int id) {
         TypeOfVehicleProblemEntity entity = problemRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -39,8 +48,18 @@ public class TypeOfVehicleProblemService {
     }
 
     @Transactional
+    public TypeOfVehicleProblemDto getByIdDto(int id) {
+        return TypeOfVehicleProblemDto.fromEntity(getById(id));
+    }
+
+    @Transactional
     public List<TypeOfVehicleProblemEntity> getAll() {
         return problemRepository.listAll();
+    }
+
+    @Transactional
+    public List<TypeOfVehicleProblemDto> getAllDto() {
+        return getAll().stream().map(TypeOfVehicleProblemDto::fromEntity).toList();
     }
 
     @Transactional
@@ -49,11 +68,24 @@ public class TypeOfVehicleProblemService {
     }
 
     @Transactional
+    public List<TypeOfVehicleProblemDto> findByNameDto(String name) {
+        return findByName(name).stream().map(TypeOfVehicleProblemDto::fromEntity).toList();
+    }
+
+    @Transactional
     public TypeOfVehicleProblemEntity update(int id, String name, String description) {
         TypeOfVehicleProblemEntity entity = getById(id);
         entity.setName(requireNonBlank(name, "Problem name is required"));
         entity.setDescription(requireNonBlank(description, "Problem description is required"));
         return entity;
+    }
+
+    @Transactional
+    public TypeOfVehicleProblemDto updateDto(int id, TypeOfVehicleProblemDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Problem type data is required");
+        }
+        return TypeOfVehicleProblemDto.fromEntity(update(id, dto.name(), dto.description()));
     }
 
     @Transactional

@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
 import org.acme.persistance.entity.TypeOfWorkInProgressStatusEntity;
 import org.acme.persistance.repository.TypeOfWorkInProgressStatusRepository;
+import org.acme.service.dto.TypeOfWorkInProgressStatusDto;
 
 import java.util.List;
 
@@ -36,6 +37,14 @@ public class TypeOfWorkInProgressStatusService {
     }
 
     @Transactional
+    public TypeOfWorkInProgressStatusDto createDto(TypeOfWorkInProgressStatusDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Status data is required");
+        }
+        return TypeOfWorkInProgressStatusDto.fromEntity(create(dto.name(), dto.description()));
+    }
+
+    @Transactional
     public TypeOfWorkInProgressStatusEntity getById(int id) {
         TypeOfWorkInProgressStatusEntity entity = statusRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -45,8 +54,18 @@ public class TypeOfWorkInProgressStatusService {
     }
 
     @Transactional
+    public TypeOfWorkInProgressStatusDto getByIdDto(int id) {
+        return TypeOfWorkInProgressStatusDto.fromEntity(getById(id));
+    }
+
+    @Transactional
     public List<TypeOfWorkInProgressStatusEntity> getAll() {
         return statusRepository.listAll();
+    }
+
+    @Transactional
+    public List<TypeOfWorkInProgressStatusDto> getAllDto() {
+        return getAll().stream().map(TypeOfWorkInProgressStatusDto::fromEntity).toList();
     }
 
     @Transactional
@@ -66,6 +85,11 @@ public class TypeOfWorkInProgressStatusService {
     }
 
     @Transactional
+    public TypeOfWorkInProgressStatusDto updateDescriptionDto(int id, String description) {
+        return TypeOfWorkInProgressStatusDto.fromEntity(updateDescription(id, description));
+    }
+
+    @Transactional
     public void delete(int id) {
         TypeOfWorkInProgressStatusEntity entity = getById(id);
         statusRepository.delete(entity);
@@ -74,6 +98,11 @@ public class TypeOfWorkInProgressStatusService {
     @Transactional
     public List<TypeOfWorkInProgressStatusEntity> findByName(String name) {
         return statusRepository.findByName(name);
+    }
+
+    @Transactional
+    public List<TypeOfWorkInProgressStatusDto> findByNameDto(String name) {
+        return findByName(name).stream().map(TypeOfWorkInProgressStatusDto::fromEntity).toList();
     }
 
     private String requireNonBlank(String value, String message) {

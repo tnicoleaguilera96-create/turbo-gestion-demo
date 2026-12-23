@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
 import org.acme.persistance.entity.WorkInProgressStatusLogEntity;
 import org.acme.persistance.repository.WorkInProgressStatusLogRepository;
+import org.acme.service.dto.WorkInProgressStatusLogDto;
 
 import java.time.Instant;
 import java.util.List;
@@ -48,8 +49,18 @@ public class WorkInProgressStatusLogService {
     }
 
     @Transactional
+    public WorkInProgressStatusLogDto getByIdDto(int id) {
+        return WorkInProgressStatusLogDto.fromEntity(getById(id));
+    }
+
+    @Transactional
     public List<WorkInProgressStatusLogEntity> getAll() {
         return logRepository.listAll();
+    }
+
+    @Transactional
+    public List<WorkInProgressStatusLogDto> getAllDto() {
+        return getAll().stream().map(WorkInProgressStatusLogDto::fromEntity).toList();
     }
 
     @Transactional
@@ -58,7 +69,17 @@ public class WorkInProgressStatusLogService {
     }
 
     @Transactional
+    public List<WorkInProgressStatusLogDto> findByWorkInProgressIdDto(int workInProgressId) {
+        return findByWorkInProgressId(workInProgressId).stream().map(WorkInProgressStatusLogDto::fromEntity).toList();
+    }
+
+    @Transactional
     public List<WorkInProgressStatusLogEntity> findByFromWorkInProgressStatusId(int fromStatusId) {
         return logRepository.findByFromWorkInProgressId(fromStatusId);
+    }
+
+    @Transactional
+    public List<WorkInProgressStatusLogDto> findByFromWorkInProgressStatusIdDto(int fromStatusId) {
+        return findByFromWorkInProgressStatusId(fromStatusId).stream().map(WorkInProgressStatusLogDto::fromEntity).toList();
     }
 }

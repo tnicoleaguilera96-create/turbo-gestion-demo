@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
 import org.acme.persistance.entity.VehicleEntity;
 import org.acme.persistance.repository.VehicleRepository;
+import org.acme.service.dto.VehicleDto;
 
 import java.util.List;
 import java.util.regex.Pattern;
@@ -39,6 +40,14 @@ public class VehicleService {
     }
 
     @Transactional
+    public VehicleDto createDto(VehicleDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Vehicle data is required");
+        }
+        return VehicleDto.fromEntity(create(dto.ownerFirstName(), dto.ownerLastName(), dto.licensePlate()));
+    }
+
+    @Transactional
     public VehicleEntity getById(int id) {
         VehicleEntity entity = vehicleRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -48,8 +57,18 @@ public class VehicleService {
     }
 
     @Transactional
+    public VehicleDto getByIdDto(int id) {
+        return VehicleDto.fromEntity(getById(id));
+    }
+
+    @Transactional
     public List<VehicleEntity> getAll() {
         return vehicleRepository.listAll();
+    }
+
+    @Transactional
+    public List<VehicleDto> getAllDto() {
+        return getAll().stream().map(VehicleDto::fromEntity).toList();
     }
 
     @Transactional
@@ -66,6 +85,14 @@ public class VehicleService {
     }
 
     @Transactional
+    public VehicleDto updateDto(int id, VehicleDto dto) {
+        if (dto == null) {
+            throw new IllegalArgumentException("Vehicle data is required");
+        }
+        return VehicleDto.fromEntity(update(id, dto.ownerFirstName(), dto.ownerLastName(), dto.licensePlate()));
+    }
+
+    @Transactional
     public void delete(int id) {
         VehicleEntity entity = getById(id);
         vehicleRepository.delete(entity);
@@ -78,13 +105,28 @@ public class VehicleService {
     }
 
     @Transactional
+    public List<VehicleDto> findByLicensePlateDto(String licensePlate) {
+        return findByLicensePlate(licensePlate).stream().map(VehicleDto::fromEntity).toList();
+    }
+
+    @Transactional
     public List<VehicleEntity> findByOwnerLastName(String ownerLastName) {
         return vehicleRepository.findByOwnerLastName(ownerLastName);
     }
 
     @Transactional
+    public List<VehicleDto> findByOwnerLastNameDto(String ownerLastName) {
+        return findByOwnerLastName(ownerLastName).stream().map(VehicleDto::fromEntity).toList();
+    }
+
+    @Transactional
     public List<VehicleEntity> findByOwnerFirstName(String ownerFirstName) {
         return vehicleRepository.findByOwnerFirstName(ownerFirstName);
+    }
+
+    @Transactional
+    public List<VehicleDto> findByOwnerFirstNameDto(String ownerFirstName) {
+        return findByOwnerFirstName(ownerFirstName).stream().map(VehicleDto::fromEntity).toList();
     }
 
     private String normalizeAndValidatePlate(String licensePlate) {

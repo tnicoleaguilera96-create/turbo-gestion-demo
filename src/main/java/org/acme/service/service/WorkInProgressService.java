@@ -5,6 +5,7 @@ import jakarta.transaction.Transactional;
 import jakarta.ws.rs.NotFoundException;
 import org.acme.persistance.entity.WorkInProgressEntity;
 import org.acme.persistance.repository.WorkInProgressRepository;
+import org.acme.service.dto.WorkInProgressDto;
 
 import java.time.Instant;
 import java.util.List;
@@ -61,6 +62,11 @@ public class WorkInProgressService {
     }
 
     @Transactional
+    public WorkInProgressDto createDto(int vehicleId, int vehicleProblemId) {
+        return WorkInProgressDto.fromEntity(create(vehicleId, vehicleProblemId));
+    }
+
+    @Transactional
     public WorkInProgressEntity getById(int id) {
         WorkInProgressEntity entity = workInProgressRepository.find("id", id).firstResult();
         if (entity == null) {
@@ -70,8 +76,18 @@ public class WorkInProgressService {
     }
 
     @Transactional
+    public WorkInProgressDto getByIdDto(int id) {
+        return WorkInProgressDto.fromEntity(getById(id));
+    }
+
+    @Transactional
     public List<WorkInProgressEntity> getAll() {
         return workInProgressRepository.listAll();
+    }
+
+    @Transactional
+    public List<WorkInProgressDto> getAllDto() {
+        return getAll().stream().map(WorkInProgressDto::fromEntity).toList();
     }
 
     @Transactional
@@ -91,11 +107,11 @@ public class WorkInProgressService {
             if (wip.getAcceptanceWorkDate() == null) {
                 wip.setAcceptanceWorkDate(now);
             }
-            if(wip.getStartWorkDate() == null) {
+            if (wip.getStartWorkDate() == null) {
                 wip.setStartWorkDate(now);
             }
         } else if (STATUS_IN_PROGRESS.equalsIgnoreCase(targetStatusName)) {
-            if(wip.getStartWorkDate() == null) {
+            if (wip.getStartWorkDate() == null) {
                 wip.setStartWorkDate(now);
             }
         } else if (STATUS_READY.equalsIgnoreCase(targetStatusName)) {
@@ -118,6 +134,11 @@ public class WorkInProgressService {
     }
 
     @Transactional
+    public WorkInProgressDto changeStatusDto(int workInProgressId, int targetStatusId) {
+        return WorkInProgressDto.fromEntity(changeStatus(workInProgressId, targetStatusId));
+    }
+
+    @Transactional
     public void delete(int id) {
         WorkInProgressEntity entity = getById(id);
         workInProgressRepository.delete(entity);
@@ -129,7 +150,17 @@ public class WorkInProgressService {
     }
 
     @Transactional
+    public List<WorkInProgressDto> findByStatusIdDto(int statusId) {
+        return findByStatusId(statusId).stream().map(WorkInProgressDto::fromEntity).toList();
+    }
+
+    @Transactional
     public List<WorkInProgressEntity> findByVehicleId(int vehicleId) {
         return workInProgressRepository.findByVehicleId(vehicleId);
+    }
+
+    @Transactional
+    public List<WorkInProgressDto> findByVehicleIdDto(int vehicleId) {
+        return findByVehicleId(vehicleId).stream().map(WorkInProgressDto::fromEntity).toList();
     }
 }
