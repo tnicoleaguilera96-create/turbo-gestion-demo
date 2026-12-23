@@ -1,5 +1,6 @@
 const DASHBOARD_WIP_API = "/work-in-progress";
 const DASHBOARD_STATUSES_API = "/work-in-progress-statuses";
+const DASHBOARD_VEHICLES_API = "/vehicles";
 
 document.addEventListener("DOMContentLoaded", async () => {
     await loadDashboardCounts();
@@ -9,13 +10,15 @@ async function loadDashboardCounts() {
     const values = document.querySelectorAll(".kpi-card__value");
 
     try {
-        const [wipsRes, statusesRes] = await Promise.all([
+        const [wipsRes, statusesRes, vehiclesRes] = await Promise.all([
             fetch(DASHBOARD_WIP_API, { headers: { Accept: "application/json" } }),
-            fetch(DASHBOARD_STATUSES_API, { headers: { Accept: "application/json" } })
+            fetch(DASHBOARD_STATUSES_API, { headers: { Accept: "application/json" } }),
+            fetch(DASHBOARD_VEHICLES_API, { headers: { Accept: "application/json" } })
         ]);
 
         const wips = extractList(await parseDashboardResponse(wipsRes));
         const statuses = extractList(await parseDashboardResponse(statusesRes));
+        const vehicles = extractList(await parseDashboardResponse(vehiclesRes));
 
         const statusNameById = new Map();
         const readyStatusIds = new Set();
@@ -23,24 +26,46 @@ async function loadDashboardCounts() {
         statuses.forEach((st) => {
             const id = Number(st.id);
             const name = String(st.name ?? "").trim();
-            statusNameById.set(id, name);
-            if (name.toLowerCase() === "ready") {
-                readyStatusIds.add(id);
+            if (!Number.isNaN(id)) {
+                statusNameById.set(id, name);
+                if (name.toLowerCase() === "ready") {
+                    readyStatusIds.add(id);
+                }
             }
         });
 
-        const inWorkshopCount = wips.filter((wip) => {
-            const statusName = String(statusNameById.get(Number(wip.statusId)) ?? "").toLowerCase();
-            return wip.vehicleCollectedDate == null && statusName !== "collected";
-        }).length;
+        const plateByVehicleId = new Map();
+        vehicles.forEach((v) => {
+            const id = Number(v.id);
+            const plate = String(v.licensePlate ?? v.license_plate ?? "").trim().toUpperCase();
+            if (!Number.isNaN(id) && plate) {
+                plateByVehicleId.set(id, plate);
+            }
+        });
+
+        const uniqueVehiclesInWorkshop = new Set();
+
+        wips.forEach((wip) => {
+            const statusId = Number(wip.statusId ?? wip.status_id);
+            const vehicleId = Number(wip.vehicleId ?? wip.vehicle_id);
+            const collectedDate = wip.vehicleCollectedDate ?? wip.vehicle_collected_date ?? null;
+            const statusName = String(statusNameById.get(statusId) ?? "").trim().toLowerCase();
+
+            if (collectedDate == null && statusName !== "collected") {
+                const key = plateByVehicleId.get(vehicleId) || `id:${vehicleId}`;
+                uniqueVehiclesInWorkshop.add(key);
+            }
+        });
 
         const readyCount = wips.filter((wip) => {
-            const statusName = String(statusNameById.get(Number(wip.statusId)) ?? "").toLowerCase();
-            const isReady = readyStatusIds.has(Number(wip.statusId)) || statusName === "ready";
-            return isReady && wip.vehicleCollectedDate == null;
+            const statusId = Number(wip.statusId ?? wip.status_id);
+            const collectedDate = wip.vehicleCollectedDate ?? wip.vehicle_collected_date ?? null;
+            const statusName = String(statusNameById.get(statusId) ?? "").trim().toLowerCase();
+            const isReady = readyStatusIds.has(statusId) || statusName === "ready";
+            return isReady && collectedDate == null;
         }).length;
 
-        if (values[0]) values[0].textContent = String(inWorkshopCount);
+        if (values[0]) values[0].textContent = String(uniqueVehiclesInWorkshop.size);
         if (values[1]) values[1].textContent = String(readyCount);
     } catch (err) {
         if (values[0]) values[0].textContent = "0";
@@ -48,6 +73,57 @@ async function loadDashboardCounts() {
         console.error(err.message);
     }
 }
+
+// async function loadDashboardCounts() {
+//     const values = document.querySelectorAll(".kpi-card__value");
+//
+//     try {
+//         const [wipsRes, statusesRes] = await Promise.all([
+//             fetch(DASHBOARD_WIP_API, { headers: { Accept: "application/json" } }),
+//             fetch(DASHBOARD_STATUSES_API, { headers: { Accept: "application/json" } })
+//         ]);
+//
+//         const wips = extractList(await parseDashboardResponse(wipsRes));
+//         const statuses = extractList(await parseDashboardResponse(statusesRes));
+//
+//         const statusNameById = new Map();
+//         const readyStatusIds = new Set();
+//
+//         statuses.forEach((st) => {
+//             const id = Number(st.id);
+//             const name = String(st.name ?? "").trim();
+//             if (!Number.isNaN(id)) {
+//                 statusNameById.set(id, name);
+//                 if (name.toLowerCase() === "ready") {
+//                     readyStatusIds.add(id);
+//                 }
+//             }
+//         });
+//
+//         const normalizedWips = wips.map((wip) => ({
+//             statusId: Number(wip.statusId ?? wip.status_id),
+//             collectedDate: wip.vehicleCollectedDate ?? wip.vehicle_collected_date ?? null
+//         }));
+//
+//         const inWorkshopCount = normalizedWips.filter((wip) => {
+//             const statusName = String(statusNameById.get(wip.statusId) ?? "").trim().toLowerCase();
+//             return wip.collectedDate == null && statusName !== "collected";
+//         }).length;
+//
+//         const readyCount = normalizedWips.filter((wip) => {
+//             const statusName = String(statusNameById.get(wip.statusId) ?? "").trim().toLowerCase();
+//             const isReady = readyStatusIds.has(wip.statusId) || statusName === "ready";
+//             return isReady && wip.collectedDate == null;
+//         }).length;
+//
+//         if (values[0]) values[0].textContent = String(inWorkshopCount);
+//         if (values[1]) values[1].textContent = String(readyCount);
+//     } catch (err) {
+//         if (values[0]) values[0].textContent = "0";
+//         if (values[1]) values[1].textContent = "0";
+//         console.error(err.message);
+//     }
+// }
 
 function parseFlexiblePayload(input, status = 200, statusText = "") {
     if (input === null || input === undefined) return null;
