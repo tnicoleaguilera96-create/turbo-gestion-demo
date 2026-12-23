@@ -64,6 +64,8 @@ public class VehicleResource {
     }
 
     @POST
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
     public Response create(VehicleDto dto) {
         VehicleDto created = vehicleService.createDto(dto);
@@ -72,6 +74,8 @@ public class VehicleResource {
 
     @PUT
     @Path("/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
     public VehicleDto update(@PathParam("id") int id, VehicleDto dto) {
         return vehicleService.updateDto(id, dto);

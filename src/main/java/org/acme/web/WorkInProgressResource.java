@@ -32,6 +32,8 @@ public class WorkInProgressResource {
     }
 
     @POST
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
     public Response create(
             @QueryParam("vehicleId") int vehicleId,
@@ -97,6 +99,8 @@ public class WorkInProgressResource {
 
     @PUT
     @Path("/{id}/status/{targetStatusId}")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes(MediaType.APPLICATION_JSON)
     @Transactional
     public WorkInProgressDto changeStatus(
             @PathParam("id") int id,
