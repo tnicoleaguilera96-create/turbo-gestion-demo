@@ -206,11 +206,25 @@ async function submitRecord(entity, recordId) {
             }
         }
 
-        const headers = { Accept: "application/json" };
-        const fetchOpts = { method, headers };
+        // const headers = { Accept: "application/json" };
+        // const fetchOpts = { method, headers };
+        //
+        // if (payloadObj !== null) {
+        //     headers["Content-Type"] = "application/json";
+        //     fetchOpts.body = JSON.stringify(payloadObj);
+        // }
+
+        const headers = {
+            Accept: "application/json",
+            "Content-Type": "application/json"
+        };
+
+        const fetchOpts = {
+            method,
+            headers
+        };
 
         if (payloadObj !== null) {
-            headers["Content-Type"] = "application/json"//; charset=UTF-8";
             fetchOpts.body = JSON.stringify(payloadObj);
         }
 
