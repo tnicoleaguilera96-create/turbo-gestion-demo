@@ -81,6 +81,11 @@
             <groupId>io.quarkiverse.qute.web</groupId>
             <artifactId>quarkus-qute-web</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-rest-jackson</artifactId>
+            <version>4.0.2.1</version>
+        </dependency>
     </dependencies>
 
     <build>
