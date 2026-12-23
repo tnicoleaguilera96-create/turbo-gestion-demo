@@ -206,14 +206,6 @@ async function submitRecord(entity, recordId) {
             }
         }
 
-        // const headers = { Accept: "application/json" };
-        // const fetchOpts = { method, headers };
-        //
-        // if (payloadObj !== null) {
-        //     headers["Content-Type"] = "application/json";
-        //     fetchOpts.body = JSON.stringify(payloadObj);
-        // }
-
         const headers = {
             Accept: "application/json",
             "Content-Type": "application/json"
@@ -228,7 +220,17 @@ async function submitRecord(entity, recordId) {
             fetchOpts.body = JSON.stringify(payloadObj);
         }
 
+        console.log("Submitting record:", {
+            entity,
+            recordId,
+            url,
+            method,
+            headers,
+            payloadObj
+        });
         const res = await fetch(url, fetchOpts);
+        const rawResponseText = await res.clone().text();
+        console.log("Response status:", res.status, "Body:", rawResponseText);
         await parseRecordResponse(res);
         window.location.href = FORM_REDIRECTS[entity] || "dashboard.html";
     } catch (err) {
