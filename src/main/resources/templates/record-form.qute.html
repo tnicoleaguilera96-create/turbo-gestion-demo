@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OfficinaPro — Form Record</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand-name">OfficinaPro</div>
+        <nav>
+            <ul class="nav-list">
+                <li><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li><a class="nav-link" href="vehicles.html">Vehicles</a></li>
+                <li><a class="nav-link" href="work-in-progress.html">Work In Progress</a></li>
+                <li><a class="nav-link" href="vehicle-problem-types.html">Problem Types</a></li>
+                <li><a class="nav-link" href="work-in-progress-status-logs.html">Status Logs</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <span class="topbar-title">Inserimento Record</span>
+            <span class="topbar-meta">Compila i campi richiesti</span>
+        </header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-heading">Aggiungi Record</h1>
+                    <p class="page-subtitle">Salvataggio tramite endpoint REST</p>
+                </div>
+            </div>
+
+            <section class="form-card">
+                <form method="post" action="#">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="licensePlate">License Plate (Targa)</label>
+                            <input class="form-input" id="licensePlate" name="licensePlate" type="text" placeholder="Es. AB123CD" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="ownerFirstName">Owner First Name (Nome proprietario)</label>
+                            <input class="form-input" id="ownerFirstName" name="ownerFirstName" type="text" placeholder="Es. Luca" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="ownerLastName">Owner Last Name (Cognome proprietario)</label>
+                            <input class="form-input" id="ownerLastName" name="ownerLastName" type="text" placeholder="Es. Rossi" />
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="wipVehiclePlate">Vehicle License Plate (Targa veicolo)</label>
+                            <select class="form-select" id="wipVehiclePlate" name="wipVehiclePlate">
+                                <option value="">Seleziona targa veicolo...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="vehicleProblemId">Problem Type (Tipologia problema)</label>
+                            <select class="form-select" id="vehicleProblemId" name="vehicleProblemId">
+                                <option value="">Seleziona problema...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="problemName">Problem Name (Nome problema)</label>
+                            <input class="form-input" id="problemName" name="problemName" type="text" placeholder="Es. Brake Replacement" />
+                        </div>
+
+                        <div class="form-group form-group--full">
+                            <label class="form-label" for="problemDescription">Problem Description (Descrizione)</label>
+                            <textarea class="form-textarea" id="problemDescription" name="problemDescription" rows="3" placeholder="Descrizione intervento..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a class="btn btn--secondary" href="dashboard.html">Annulla</a>
+                        <button type="submit" class="btn btn--primary">Salva Record</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+<script src="js/record-form.js"></script>
+</body>
+</html>

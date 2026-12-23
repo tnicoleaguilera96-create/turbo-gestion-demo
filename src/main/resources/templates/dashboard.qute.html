@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OfficinaPro — Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand-name">OfficinaPro</div>
+        <nav>
+            <ul class="nav-list">
+                <li><a class="nav-link is-active" href="dashboard.html">Dashboard</a></li>
+                <li><a class="nav-link" href="vehicles.html">Vehicles</a></li>
+                <li><a class="nav-link" href="work-in-progress.html">Work In Progress</a></li>
+                <li><a class="nav-link" href="vehicle-problem-types.html">Problem Types</a></li>
+                <li><a class="nav-link" href="work-in-progress-status-logs.html">Status Logs</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <span class="topbar-title">Dashboard</span>
+            <span class="topbar-meta">Panoramica Officina</span>
+        </header>
+
+        <main class="content">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-heading">Stato Officina</h1>
+                    <p class="page-subtitle">Riepilogo rapido dei veicoli presenti e pronti al ritiro</p>
+                </div>
+            </div>
+
+            <section class="kpi-grid">
+                <article class="kpi-card kpi-card--featured">
+                    <div class="kpi-card__top">
+                        <span class="kpi-card__label">Auto in officina</span>
+                        <a class="btn btn--card-light" href="/vehicles/export/excel">Export Excel</a>
+                    </div>
+                    <div class="kpi-card__value">14</div>
+                    <p class="kpi-card__hint">Veicoli attualmente in lavorazione o in attesa</p>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-card__top">
+                        <span class="kpi-card__label">Auto Ready</span>
+                        <span class="badge badge--ready">Pronte</span>
+                    </div>
+                    <div class="kpi-card__value">5</div>
+                    <p class="kpi-card__hint">Veicoli completati in attesa di essere ritirati</p>
+                </article>
+            </section>
+        </main>
+    </div>
+</div>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

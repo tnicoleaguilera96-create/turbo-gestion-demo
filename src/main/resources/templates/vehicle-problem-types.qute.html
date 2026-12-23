@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OfficinaPro — Type Of Vehicle Problem</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="brand-name">OfficinaPro</div>
+        <nav>
+            <ul class="nav-list">
+                <li><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+                <li><a class="nav-link" href="vehicles.html">Vehicles</a></li>
+                <li><a class="nav-link" href="work-in-progress.html">Work In Progress</a></li>
+                <li><a class="nav-link is-active" href="vehicle-problem-types.html">Problem Types</a></li>
+                <li><a class="nav-link" href="work-in-progress-status-logs.html">Status Logs</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <span class="topbar-title">Type Of Vehicle Problem</span>
+            <span class="topbar-meta">Tipologie di Problema</span>
+        </header>
+
+        <main class="content">
+            <div class="page-header">
+                <h1 class="page-heading">Type Of Vehicle Problem</h1>
+            </div>
+
+            <section class="toolbar">
+                <div class="toolbar-left">
+                    <input class="search-input" type="search" placeholder="Cerca per nome o descrizione..." />
+                </div>
+                <a class="btn btn--primary" href="record-form.html?entity=problem-type">+ Aggiungi Problem Type</a>
+            </section>
+
+            <section class="table-card">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+</div>
+<script src="js/vehicle-problem-types.js"></script>
+</body>
+</html>
